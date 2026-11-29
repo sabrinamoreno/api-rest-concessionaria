@@ -1,2 +1,85 @@
-# api-rest-concessionaria
-API referente ao projeto do Programa Trilhas Inova MA
+## API REST • Concessionária 💻
+
+Projeto do curso de BackEnd Python, desenvolvido em equipe para a criação de uma API REST utilizando Django e Django REST Framework.
+
+## Sobre o projeto
+
+A API tem como objetivo gerenciar veículos de uma concessionária, permitindo cadastrar, consultar, atualizar e excluir informações dos automóveis disponíveis.
+
+## Tecnologias utilizadas
+
+![Python](https://img.shields.io/badge/python-%233670A0.svg?style=for-the-badge&logo=python&logoColor=ffdd54)
+![Django](https://img.shields.io/badge/django-%23092E20.svg?style=for-the-badge&logo=django&logoColor=white)
+![SQLite](https://img.shields.io/badge/sqlite-%2307405e.svg?style=for-the-badge&logo=sqlite&logoColor=white)
+![Git](https://img.shields.io/badge/git-%23F05033.svg?style=for-the-badge&logo=git&logoColor=white)  
+![GitHub](https://img.shields.io/badge/github-%23121011.svg?style=for-the-badge&logo=github&logoColor=white)
+
+## Estrutura inicial
+
+- `config/`: configurações principais do projeto Django.
+- `veiculos/`: aplicação responsável pelo gerenciamento dos veículos.
+- `manage.py`: ferramenta de gerenciamento do Django.
+- `requirements.txt`: dependências do projeto.
+
+## Instalação
+
+Clone o repositório e acesse a pasta:
+
+```bash
+git clone URL_DO_REPOSITORIO
+cd api-rest-concessionaria
+```
+
+Crie e ative o ambiente virtual:
+
+```bash
+python -m venv venv
+```
+
+No Windows:
+
+```bash
+.\venv\Scripts\Activate
+```
+
+Instale as dependências:
+
+```bash
+pip install -r requirements.txt
+```
+
+Execute as migrações:
+
+```bash
+python manage.py migrate
+```
+
+Inicie o servidor:
+
+```bash
+python manage.py runserver
+```
+
+## Desenvolvedores
+
+| Integrante                         | GitHub                                       | LinkedIn                                                  |
+| ---------------------------------- | -------------------------------------------- | --------------------------------------------------------- |
+| SABRINA MORENO RODRIGUES           | [@usuario](https://github.com/sabrinamoreno) | [Perfil](https://www.linkedin.com/in/sabrinamrodriguess/) |
+| MAICK VICTOR OLIVEIRA MOURA        | [@usuario](https://github.com/usuario)       | [Perfil](https://linkedin.com/in/usuario)                 |
+| EMERSON JOSÉ MARTINS DO NASCIMENTO | [@usuario](https://github.com/usuario)       | [Perfil](https://linkedin.com/in/usuario)                 |
+| ÂNGELO JOAQUIM QUEIROZ DE CASTRO   | [@usuario](https://github.com/usuario)       | [Perfil](https://linkedin.com/in/usuario)                 |
+| GILDERLAN BRITO LIMA               | [@usuario](https://github.com/usuario)       | [Perfil](https://linkedin.com/in/usuario)                 |
+
+## Status
+
+![](https://img.shields.io/badge/DESENVOLVIMENTO...-%23DD2C00.svg?style=for-the-badge&logo=&logoColor=white)
+<br> <br> <br> <br> <br> <br>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/%F0%9F%8C%B4%20From-Maranh%C3%A3o-DA291C?style=for-the-badge&labelColor=003DA5"
+       alt="From Maranhão">
+  <br><br>
+  <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Bandeira_do_Maranh%C3%A3o.svg"
+       width="110"
+       alt="Bandeira do Maranhão">
+</p>
