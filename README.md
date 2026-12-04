@@ -140,3 +140,18 @@ O repositório inclui o arquivo `postman_collection.json` com requisições de e
 
 
 
+## Endpoints da API
+
+Com o servidor rodando, a API fica disponível em `http://127.0.0.1:8000/`.
+
+| Método | Rota | Descrição |
+|--------|------|-----------|
+| GET | `/veiculos/` | Lista todos os veículos |
+| POST | `/veiculos/` | Cadastra um novo veículo |
+| GET | `/veiculos/{id}/` | Consulta um veículo pelo id |
+| PUT | `/veiculos/{id}/` | Atualiza todos os dados de um veículo |
+| PATCH | `/veiculos/{id}/` | Atualiza parcialmente um veículo |
+| DELETE | `/veiculos/{id}/` | Exclui um veículo |
+| GET | `/veiculos/resumo/` | Retorna o resumo dos veículos |
+
+As requisições de exemplo para todas essas rotas estão na coleção `postman_collection.json`.
