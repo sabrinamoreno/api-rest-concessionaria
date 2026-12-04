@@ -130,6 +130,13 @@ python manage.py test
 
 A API fica disponível em `http://127.0.0.1:8000/`.
 
+## Testando a API com o Postman
+
+O repositório inclui o arquivo `postman_collection.json` com requisições de exemplo.
+
+1. Abra o Postman e clique em **Import**.
+2. Selecione o arquivo `postman_collection.json`.
+3. Com o servidor rodando (`python manage.py runserver`), execute as requisições da coleção para cadastrar, consultar, atualizar e excluir veículos.
 
 
 
