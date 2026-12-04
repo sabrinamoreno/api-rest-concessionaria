@@ -102,6 +102,34 @@ python manage.py test
        alt="Bandeira do Maranhão">
 </p>
 
+## Como executar o projeto
+
+1. Clone o repositório e entre na pasta:
+   ```bash
+   git clone https://github.com/sabrinamoreno/api-rest-concessionaria.git
+   cd api-rest-concessionaria
+   ```
+2. Crie e ative um ambiente virtual:
+   ```bash
+   python -m venv venv
+   venv\Scripts\activate
+   ```
+   (no Linux/Mac: `source venv/bin/activate`)
+3. Instale as dependências:
+   ```bash
+   pip install -r requirements.txt
+   ```
+4. Crie as tabelas do banco de dados (SQLite):
+   ```bash
+   python manage.py migrate
+   ```
+5. Inicie o servidor:
+   ```bash
+   python manage.py runserver
+   ```
+
+A API fica disponível em `http://127.0.0.1:8000/`.
+
 
 
 
