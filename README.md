@@ -102,6 +102,56 @@ python manage.py test
        alt="Bandeira do Maranhão">
 </p>
 
+## Como executar o projeto
+
+1. Clone o repositório e entre na pasta:
+   ```bash
+   git clone https://github.com/sabrinamoreno/api-rest-concessionaria.git
+   cd api-rest-concessionaria
+   ```
+2. Crie e ative um ambiente virtual:
+   ```bash
+   python -m venv venv
+   venv\Scripts\activate
+   ```
+   (no Linux/Mac: `source venv/bin/activate`)
+3. Instale as dependências:
+   ```bash
+   pip install -r requirements.txt
+   ```
+4. Crie as tabelas do banco de dados (SQLite):
+   ```bash
+   python manage.py migrate
+   ```
+5. Inicie o servidor:
+   ```bash
+   python manage.py runserver
+   ```
+
+A API fica disponível em `http://127.0.0.1:8000/`.
+
+## Testando a API com o Postman
+
+O repositório inclui o arquivo `postman_collection.json` com requisições de exemplo.
+
+1. Abra o Postman e clique em **Import**.
+2. Selecione o arquivo `postman_collection.json`.
+3. Com o servidor rodando (`python manage.py runserver`), execute as requisições da coleção para cadastrar, consultar, atualizar e excluir veículos.
 
 
 
+## Endpoints da API
+
+Com o servidor rodando, a API fica disponível em `http://127.0.0.1:8000/`.
+
+| Método | Rota | Descrição |
+|--------|------|-----------|
+| GET | `/veiculos/` | Lista todos os veículos |
+| POST | `/veiculos/` | Cadastra um novo veículo |
+| GET | `/veiculos/{id}/` | Consulta um veículo pelo id |
+| PUT | `/veiculos/{id}/` | Atualiza todos os dados de um veículo |
+| PATCH | `/veiculos/{id}/` | Atualiza parcialmente um veículo |
+| DELETE | `/veiculos/{id}/` | Exclui um veículo |
+| GET | `/veiculos/resumo/` | Retorna o resumo dos veículos |
+
+As requisições de exemplo para todas essas rotas estão na coleção `postman_collection.json`.
