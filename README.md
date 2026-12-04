@@ -60,6 +60,24 @@ Inicie o servidor:
 python manage.py runserver
 ```
 
+## Como testar a API (Fase de teste - Parte 01)
+
+Nesta primeira etapa de testes, foram criados os testes automatizados básicos e a coleção de requisições para validar os endpoints e os códigos de status (`200`, `201`, `204`, `400`, `404`, `405` e `409`).
+
+### 1. Testes automatizados (Django)
+
+Com o ambiente virtual ativado, execute no terminal:
+
+```bash
+python manage.py test
+```
+
+### 2. Testes manuais (Postman / Insomnia)
+
+1. Inicie o servidor com `python manage.py runserver`.
+2. Importe o arquivo `postman_collection.json` (localizado na raiz do projeto) no Postman ou Insomnia.
+3. Execute as requisições da coleção para testar cadastro, listagem, filtros, atualização, venda e validação de erros.
+
 ## Desenvolvedores
 
 | Integrante                         | GitHub                                       | LinkedIn                                                  |
@@ -83,3 +101,7 @@ python manage.py runserver
        width="110"
        alt="Bandeira do Maranhão">
 </p>
+
+
+
+

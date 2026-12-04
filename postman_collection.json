@@ -1,0 +1,132 @@
+{
+  "info": {
+    "name": "API Concessionaria",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Criar veiculo",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"marca\": \"Hyundai\",\n  \"modelo\": \"HB20\",\n  \"ano\": 2025,\n  \"quilometragem\": 15000,\n  \"preco\": \"75000.00\",\n  \"combustivel\": \"flex\"\n}"
+        },
+        "url": "http://127.0.0.1:8000/api/veiculos/"
+      }
+    },
+    {
+      "name": "Erro - ano invalido (400)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"marca\": \"Fiat\",\n  \"modelo\": \"Uno\",\n  \"ano\": 1980,\n  \"quilometragem\": 50000,\n  \"preco\": \"12000.00\",\n  \"combustivel\": \"gasolina\"\n}"
+        },
+        "url": "http://127.0.0.1:8000/api/veiculos/"
+      }
+    },
+    {
+      "name": "Erro - km negativa (400)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"marca\": \"Chevrolet\",\n  \"modelo\": \"Onix\",\n  \"ano\": 2023,\n  \"quilometragem\": -10,\n  \"preco\": \"70000.00\",\n  \"combustivel\": \"flex\"\n}"
+        },
+        "url": "http://127.0.0.1:8000/api/veiculos/"
+      }
+    },
+    {
+      "name": "Listar veiculos",
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:8000/api/veiculos/"
+      }
+    },
+    {
+      "name": "Filtrar veiculos",
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:8000/api/veiculos/?marca=Hyundai&combustivel=flex&preco_max=80000"
+      }
+    },
+    {
+      "name": "Buscar por id",
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:8000/api/veiculos/1/"
+      }
+    },
+    {
+      "name": "Erro - id nao existe (404)",
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:8000/api/veiculos/999/"
+      }
+    },
+    {
+      "name": "Atualizar preco (PATCH)",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"preco\": \"73000.00\"\n}"
+        },
+        "url": "http://127.0.0.1:8000/api/veiculos/1/"
+      }
+    },
+    {
+      "name": "Vender veiculo (200 ou 409)",
+      "request": {
+        "method": "POST",
+        "url": "http://127.0.0.1:8000/api/veiculos/1/vender/"
+      }
+    },
+    {
+      "name": "Ver resumo",
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:8000/api/veiculos/resumo/"
+      }
+    },
+    {
+      "name": "Erro - metodo nao permitido no resumo (405)",
+      "request": {
+        "method": "POST",
+        "url": "http://127.0.0.1:8000/api/veiculos/resumo/"
+      }
+    },
+    {
+      "name": "Deletar veiculo",
+      "request": {
+        "method": "DELETE",
+        "url": "http://127.0.0.1:8000/api/veiculos/1/"
+      }
+    }
+  ]
+}
