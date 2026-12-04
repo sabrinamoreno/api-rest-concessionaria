@@ -21,45 +21,6 @@ A API tem como objetivo gerenciar veículos de uma concessionária, permitindo c
 - `manage.py`: ferramenta de gerenciamento do Django.
 - `requirements.txt`: dependências do projeto.
 
-## Instalação
-
-Clone o repositório e acesse a pasta:
-
-```bash
-git clone URL_DO_REPOSITORIO
-cd api-rest-concessionaria
-```
-
-Crie e ative o ambiente virtual:
-
-```bash
-python -m venv venv
-```
-
-No Windows:
-
-```bash
-.\venv\Scripts\Activate
-```
-
-Instale as dependências:
-
-```bash
-pip install -r requirements.txt
-```
-
-Execute as migrações:
-
-```bash
-python manage.py migrate
-```
-
-Inicie o servidor:
-
-```bash
-python manage.py runserver
-```
-
 ## Como testar a API (Fase de teste - Parte 01)
 
 Nesta primeira etapa de testes, foram criados os testes automatizados básicos e a coleção de requisições para validar os endpoints e os códigos de status (`200`, `201`, `204`, `400`, `404`, `405` e `409`).
@@ -77,30 +38,6 @@ python manage.py test
 1. Inicie o servidor com `python manage.py runserver`.
 2. Importe o arquivo `postman_collection.json` (localizado na raiz do projeto) no Postman ou Insomnia.
 3. Execute as requisições da coleção para testar cadastro, listagem, filtros, atualização, venda e validação de erros.
-
-## Desenvolvedores
-
-| Integrante                         | GitHub                                       | LinkedIn                                                  |
-| ---------------------------------- | -------------------------------------------- | --------------------------------------------------------- |
-| SABRINA MORENO RODRIGUES           | [@usuario](https://github.com/sabrinamoreno) | [Perfil](https://www.linkedin.com/in/sabrinamrodriguess/) |
-| MAICK VICTOR OLIVEIRA MOURA        | [@usuario](https://github.com/usuario)       | [Perfil](https://linkedin.com/in/usuario)                 |
-| EMERSON JOSÉ MARTINS DO NASCIMENTO | [@usuario](https://github.com/usuario)       | [Perfil](https://linkedin.com/in/usuario)                 |
-| ÂNGELO JOAQUIM QUEIROZ DE CASTRO   | [@usuario](https://github.com/usuario)       | [Perfil](https://linkedin.com/in/usuario)                 |
-| GILDERLAN BRITO LIMA               | [@usuario](https://github.com/usuario)       | [Perfil](https://linkedin.com/in/usuario)                 |
-
-## Status
-
-![](https://img.shields.io/badge/DESENVOLVIMENTO...-%23DD2C00.svg?style=for-the-badge&logo=&logoColor=white)
-<br> <br> <br> <br> <br> <br>
-
-<p align="center">
-  <img src="https://img.shields.io/badge/%F0%9F%8C%B4%20From-Maranh%C3%A3o-DA291C?style=for-the-badge&labelColor=003DA5"
-       alt="From Maranhão">
-  <br><br>
-  <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Bandeira_do_Maranh%C3%A3o.svg"
-       width="110"
-       alt="Bandeira do Maranhão">
-</p>
 
 ## Como executar o projeto
 
@@ -138,20 +75,40 @@ O repositório inclui o arquivo `postman_collection.json` com requisições de e
 2. Selecione o arquivo `postman_collection.json`.
 3. Com o servidor rodando (`python manage.py runserver`), execute as requisições da coleção para cadastrar, consultar, atualizar e excluir veículos.
 
-
-
 ## Endpoints da API
 
 Com o servidor rodando, a API fica disponível em `http://127.0.0.1:8000/`.
 
-| Método | Rota | Descrição |
-|--------|------|-----------|
-| GET | `/veiculos/` | Lista todos os veículos |
-| POST | `/veiculos/` | Cadastra um novo veículo |
-| GET | `/veiculos/{id}/` | Consulta um veículo pelo id |
-| PUT | `/veiculos/{id}/` | Atualiza todos os dados de um veículo |
-| PATCH | `/veiculos/{id}/` | Atualiza parcialmente um veículo |
-| DELETE | `/veiculos/{id}/` | Exclui um veículo |
-| GET | `/veiculos/resumo/` | Retorna o resumo dos veículos |
+| Método | Rota                | Descrição                             |
+| ------ | ------------------- | ------------------------------------- |
+| GET    | `/veiculos/`        | Lista todos os veículos               |
+| POST   | `/veiculos/`        | Cadastra um novo veículo              |
+| GET    | `/veiculos/{id}/`   | Consulta um veículo pelo id           |
+| PUT    | `/veiculos/{id}/`   | Atualiza todos os dados de um veículo |
+| PATCH  | `/veiculos/{id}/`   | Atualiza parcialmente um veículo      |
+| DELETE | `/veiculos/{id}/`   | Exclui um veículo                     |
+| GET    | `/veiculos/resumo/` | Retorna o resumo dos veículos         |
 
 As requisições de exemplo para todas essas rotas estão na coleção `postman_collection.json`.
+
+## Desenvolvedores
+
+| Integrante                         | GitHub                                       | LinkedIn                                                  |
+| ---------------------------------- | -------------------------------------------- | --------------------------------------------------------- |
+| SABRINA MORENO RODRIGUES           | [@usuario](https://github.com/sabrinamoreno) | [Perfil](https://www.linkedin.com/in/sabrinamrodriguess/) |
+| EMERSON JOSÉ MARTINS DO NASCIMENTO | [@usuario](https://github.com/usuario)       | [Perfil](https://linkedin.com/in/usuario)                 |
+| GILDERLAN BRITO LIMA               | [@usuario](https://github.com/usuario)       | [Perfil](https://linkedin.com/in/usuario)                 |
+
+## Status
+
+![](https://img.shields.io/badge/DESENVOLVIMENTO...-%23DD2C00.svg?style=for-the-badge&logo=&logoColor=white)
+<br> <br> <br> <br> <br>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/%F0%9F%8C%B4%20From-Maranh%C3%A3o-DA291C?style=for-the-badge&labelColor=003DA5"
+       alt="From Maranhão">
+  <br><br>
+  <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Bandeira_do_Maranh%C3%A3o.svg"
+       width="110"
+       alt="Bandeira do Maranhão">
+</p>
