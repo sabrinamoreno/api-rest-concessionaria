@@ -98,6 +98,7 @@ As requisições de exemplo para todas essas rotas estão na coleção `postman_
 | SABRINA MORENO RODRIGUES           | [@usuario](https://github.com/sabrinamoreno) | [Perfil](https://www.linkedin.com/in/sabrinamrodriguess/) |
 | EMERSON JOSÉ MARTINS DO NASCIMENTO | [@usuario](https://github.com/usuario)       | [Perfil](https://linkedin.com/in/usuario)                 |
 | GILDERLAN BRITO LIMA               | [@usuario](https://github.com/usuario)       | [Perfil](https://linkedin.com/in/usuario)                 |
+| ÂNGELO JOAQUIM QUEIROZ DE CASTRO   | [@usuario](https://github.com/usuario)       | [Perfil](https://linkedin.com/in/usuario)                 |
 
 ## Status
 
