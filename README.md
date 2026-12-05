@@ -93,6 +93,7 @@ As requisições de exemplo para todas essas rotas estão na coleção `postman_
 
 ## Desenvolvedores
 
+<<<<<<< HEAD
 | Integrante                         | GitHub                                             | Responsabilidade                                            |
 | ---------------------------------- | -------------------------------------------------- | ----------------------------------------------------------- |
 | Sabrina Moreno Rodrigues           | [@sabrinamoreno](https://github.com/sabrinamoreno) | Modelagem de dados, serializers, validações e testes da API |
@@ -100,6 +101,14 @@ As requisições de exemplo para todas essas rotas estão na coleção `postman_
 | Emerson José Martins do Nascimento | [@usuario](LINK_GITHUB)                            | [Definir responsabilidade]                                  |
 | Ângelo Joaquim Queiroz de Castro   | [@usuario](LINK_GITHUB)                            | [Definir responsabilidade]                                  |
 | Gilderlan Brito Lima               | [@usuario](LINK_GITHUB)                            | [Definir responsabilidade]                                  |
+=======
+| Integrante                         | GitHub                                          | Responsabilidade                                         |
+| ---------------------------------- | ----------------------------------------------- | -------------------------------------------------------- |
+| Sabrina Moreno Rodrigues           | [@usuario](https://github.com/sabrinamoreno)    | Estrutura inicial, apps, models, serializers, validações |
+| Emerson José Martins do Nascimento | [@usuario](https://github.com/emerson-nasc)     | [ Testes da API e Endpoints ]                            |
+| Ângelo Joaquim Queiroz de Castro   | [@usuario](https://github.com/angeloJQC)        | [ Apresentador ]                                         |
+| Gilderlan Brito Lima               | [@usuario](https://github.com/gilderlanbl-blip) | [ Documentação README ]                                  |
+>>>>>>> 6c4c81d (.)
 
 ## Status
 
