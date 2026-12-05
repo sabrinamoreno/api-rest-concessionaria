@@ -93,12 +93,13 @@ As requisições de exemplo para todas essas rotas estão na coleção `postman_
 
 ## Desenvolvedores
 
-| Integrante                         | GitHub                                       | LinkedIn                                                  |
-| ---------------------------------- | -------------------------------------------- | --------------------------------------------------------- |
-| SABRINA MORENO RODRIGUES           | [@usuario](https://github.com/sabrinamoreno) | [Perfil](https://www.linkedin.com/in/sabrinamrodriguess/) |
-| EMERSON JOSÉ MARTINS DO NASCIMENTO | [@usuario](https://github.com/usuario)       | [Perfil](https://linkedin.com/in/usuario)                 |
-| GILDERLAN BRITO LIMA               | [@usuario](https://github.com/usuario)       | [Perfil](https://linkedin.com/in/usuario)                 |
-| ÂNGELO JOAQUIM QUEIROZ DE CASTRO   | [@usuario](https://github.com/usuario)       | [Perfil](https://linkedin.com/in/usuario)                 |
+| Integrante                         | GitHub                                             | Responsabilidade                                            |
+| ---------------------------------- | -------------------------------------------------- | ----------------------------------------------------------- |
+| Sabrina Moreno Rodrigues           | [@sabrinamoreno](https://github.com/sabrinamoreno) | Modelagem de dados, serializers, validações e testes da API |
+| Maick Victor Oliveira Moura        | [@usuario](LINK_GITHUB)                            | [Definir responsabilidade]                                  |
+| Emerson José Martins do Nascimento | [@usuario](LINK_GITHUB)                            | [Definir responsabilidade]                                  |
+| Ângelo Joaquim Queiroz de Castro   | [@usuario](LINK_GITHUB)                            | [Definir responsabilidade]                                  |
+| Gilderlan Brito Lima               | [@usuario](LINK_GITHUB)                            | [Definir responsabilidade]                                  |
 
 ## Status
 
