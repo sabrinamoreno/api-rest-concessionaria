@@ -1,6 +1,37 @@
+
 from rest_framework import serializers
-from .models import Veiculo
+from .models import Veiculo, Marca, Cliente, Venda
 from datetime import date
+
+
+class MarcaSerializer(serializers.ModelSerializer):
+
+    class Meta:
+        model = Marca
+        fields = [
+            'id',
+            'nome',
+            'pais_origem',
+            'ano_fundacao',
+            'ativa'
+        ]
+
+        read_only_fields = ['id']
+
+
+class ClienteSerializer(serializers.ModelSerializer):
+
+    class Meta:
+        model = Cliente
+        fields = [
+            'id',
+            'nome',
+            'cpf',
+            'telefone',
+            'cidade'
+        ]
+
+        read_only_fields = ['id']
 
 
 class VeiculoSerializer(serializers.ModelSerializer):
@@ -40,3 +71,20 @@ class VeiculoSerializer(serializers.ModelSerializer):
 
         return value
 
+
+class VendaSerializer(serializers.ModelSerializer):
+
+    class Meta:
+        model = Venda
+
+        fields = [
+            'id',
+            'veiculo',
+            'cliente',
+            'data_venda',
+            'valor_final',
+            'desconto',
+            'forma_pagamento'
+        ]
+
+        read_only_fields = ['id', 'data_venda']

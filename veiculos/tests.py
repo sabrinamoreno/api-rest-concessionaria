@@ -1,13 +1,31 @@
+
 from django.test import TestCase
 from rest_framework.test import APIClient
-from .models import Veiculo
+
+from .models import Veiculo, Marca, Cliente, Venda
 
 
 class VeiculoTests(TestCase):
+
     def setUp(self):
         self.client = APIClient()
+
+        self.marca = Marca.objects.create(
+            nome="Hyundai",
+            pais_origem="Coreia do Sul",
+            ano_fundacao=1967,
+            ativa=True
+        )
+
+        self.cliente = Cliente.objects.create(
+            nome="João Silva",
+            cpf="12345678901",
+            telefone="98999999999",
+            cidade="São Luís"
+        )
+
         self.carro = Veiculo.objects.create(
-            marca="Hyundai",
+            marca=self.marca,
             modelo="HB20",
             ano=2025,
             quilometragem=15000,
@@ -16,66 +34,116 @@ class VeiculoTests(TestCase):
         )
 
     def test_listar_veiculos(self):
-        # Para testar se a lista retorna status 200
         resposta = self.client.get("/api/veiculos/")
         self.assertEqual(resposta.status_code, 200)
 
     def test_criar_veiculo(self):
-        # Para o teste de cadastro
+        nova_marca = Marca.objects.create(
+            nome="Fiat",
+            pais_origem="Itália",
+            ano_fundacao=1899,
+            ativa=True
+        )
+
         novo_carro = {
-            "marca": "Fiat",
+            "marca": nova_marca.id,
             "modelo": "Argo",
             "ano": 2024,
             "quilometragem": 5000,
             "preco": "72000.00",
             "combustivel": "flex",
         }
-        resposta = self.client.post("/api/veiculos/", novo_carro, format="json")
+
+        resposta = self.client.post(
+            "/api/veiculos/",
+            novo_carro,
+            format="json"
+        )
+
         self.assertEqual(resposta.status_code, 201)
 
     def test_ano_invalido(self):
-        # Para ano abaixo de 1990 deve dar erro 400
         carro_errado = {
-            "marca": "Volkswagen",
+            "marca": self.marca.id,
             "modelo": "Gol",
             "ano": 1980,
             "quilometragem": 100000,
             "preco": "15000.00",
             "combustivel": "gasolina",
         }
-        resposta = self.client.post("/api/veiculos/", carro_errado, format="json")
+
+        resposta = self.client.post(
+            "/api/veiculos/",
+            carro_errado,
+            format="json"
+        )
+
         self.assertEqual(resposta.status_code, 400)
 
     def test_quilometragem_negativa(self):
-        # Para km abaixo de 0 deve dar erro 400
         carro_errado = {
-            "marca": "Chevrolet",
+            "marca": self.marca.id,
             "modelo": "Onix",
             "ano": 2023,
             "quilometragem": -50,
             "preco": "68000.00",
             "combustivel": "flex",
         }
-        resposta = self.client.post("/api/veiculos/", carro_errado, format="json")
+
+        resposta = self.client.post(
+            "/api/veiculos/",
+            carro_errado,
+            format="json"
+        )
+
         self.assertEqual(resposta.status_code, 400)
 
     def test_veiculo_nao_encontrado(self):
-        # Vai procurar um id que nao tem deve dar 404
         resposta = self.client.get("/api/veiculos/999/")
         self.assertEqual(resposta.status_code, 404)
 
     def test_vender_veiculo(self):
         url = f"/api/veiculos/{self.carro.id}/vender/"
 
-        # Para a 1° venda funciona (200)
-        venda1 = self.client.post(url)
-        self.assertEqual(venda1.status_code, 200)
+        dados_venda = {
+            "cliente": self.cliente.id,
+            "valor_final": "70000.00",
+            "desconto": "5000.00",
+            "forma_pagamento": "a_vista"
+        }
 
-        # Ao tentar vender o mesmo carro novamente dar erro 409
-        venda2 = self.client.post(url)
+        venda1 = self.client.post(
+            url,
+            dados_venda,
+            format="json"
+        )
+
+        self.assertEqual(venda1.status_code, 201)
+
+        self.carro.refresh_from_db()
+        self.assertTrue(self.carro.vendido)
+
+        self.assertEqual(Venda.objects.count(), 1)
+
+        # Tentar vender novamente deve retornar 409
+        venda2 = self.client.post(
+            url,
+            dados_venda,
+            format="json"
+        )
+
         self.assertEqual(venda2.status_code, 409)
 
     def test_deletar_veiculo(self):
-        # Vai retirar o veiculo retorna 204
-        resposta = self.client.delete(f"/api/veiculos/{self.carro.id}/")
+        resposta = self.client.delete(
+            f"/api/veiculos/{self.carro.id}/"
+        )
+
         self.assertEqual(resposta.status_code, 204)
+
+    def test_impedir_exclusao_marca_com_veiculo(self):
+        resposta = self.client.delete(
+            f"/api/marcas/{self.marca.id}/"
+        )
+
+        self.assertEqual(resposta.status_code, 409)
