@@ -147,3 +147,143 @@ class VeiculoTests(TestCase):
         )
 
         self.assertEqual(resposta.status_code, 409)
+
+class MarcaTests(TestCase):
+
+    def setUp(self):
+        self.client = APIClient()
+        self.marca = Marca.objects.create(
+            nome="Hyundai",
+            pais_origem="Coreia do Sul",
+            ano_fundacao=1967,
+            ativa=True,
+        )
+
+    def test_listar_e_detalhar_marca(self):
+        resp_lista = self.client.get("/api/marcas/")
+        self.assertEqual(resp_lista.status_code, 200)
+        self.assertEqual(len(resp_lista.data), 1)
+
+        resp_detalhe = self.client.get(f"/api/marcas/{self.marca.id}/")
+        self.assertEqual(resp_detalhe.status_code, 200)
+        self.assertEqual(resp_detalhe.data["nome"], "Hyundai")
+
+    def test_criar_atualizar_e_excluir_marca_sem_veiculos(self):
+        nova_marca = {
+            "nome": "Honda",
+            "pais_origem": "Japão",
+            "ano_fundacao": 1948,
+            "ativa": True,
+        }
+        resp_post = self.client.post("/api/marcas/", nova_marca, format="json")
+        self.assertEqual(resp_post.status_code, 201)
+        marca_id = resp_post.data["id"]
+
+        resp_patch = self.client.patch(
+            f"/api/marcas/{marca_id}/",
+            {"ativa": False},
+            format="json",
+        )
+        self.assertEqual(resp_patch.status_code, 200)
+        self.assertFalse(resp_patch.data["ativa"])
+
+        resp_del = self.client.delete(f"/api/marcas/{marca_id}/")
+        self.assertEqual(resp_del.status_code, 204)
+
+    def test_impedir_nome_marca_duplicado_retorna_400(self):
+        duplicada = {
+            "nome": "Hyundai",
+            "pais_origem": "Coreia do Sul",
+            "ano_fundacao": 1967,
+            "ativa": True,
+        }
+        resp = self.client.post("/api/marcas/", duplicada, format="json")
+        self.assertEqual(resp.status_code, 400)
+        self.assertIn("nome", resp.data)
+
+    def test_marca_nao_encontrada_retorna_404(self):
+        resp = self.client.get("/api/marcas/9999/")
+        self.assertEqual(resp.status_code, 404)
+
+
+class ClienteTests(TestCase):
+
+    def setUp(self):
+        self.client = APIClient()
+        self.marca = Marca.objects.create(
+            nome="Toyota",
+            pais_origem="Japão",
+            ano_fundacao=1937,
+            ativa=True,
+        )
+        self.cliente = Cliente.objects.create(
+            nome="João Silva",
+            cpf="12345678901",
+            telefone="98999999999",
+            cidade="São Luís",
+        )
+        self.carro = Veiculo.objects.create(
+            marca=self.marca,
+            modelo="Corolla",
+            ano=2024,
+            quilometragem=10000,
+            preco="140000.00",
+            combustivel="flex",
+        )
+
+    def test_crud_cliente_sem_vendas(self):
+        resp_lista = self.client.get("/api/clientes/")
+        self.assertEqual(resp_lista.status_code, 200)
+        self.assertEqual(len(resp_lista.data), 1)
+
+        novo_cliente = {
+            "nome": "Mariana Alves",
+            "cpf": "98765432100",
+            "telefone": "98988887777",
+            "cidade": "Imperatriz",
+        }
+        resp_post = self.client.post("/api/clientes/", novo_cliente, format="json")
+        self.assertEqual(resp_post.status_code, 201)
+        cliente_id = resp_post.data["id"]
+
+        resp_detalhe = self.client.get(f"/api/clientes/{cliente_id}/")
+        self.assertEqual(resp_detalhe.status_code, 200)
+        self.assertEqual(resp_detalhe.data["cpf"], "98765432100")
+
+        resp_patch = self.client.patch(
+            f"/api/clientes/{cliente_id}/",
+            {"cidade": "São Luís"},
+            format="json",
+        )
+        self.assertEqual(resp_patch.status_code, 200)
+        self.assertEqual(resp_patch.data["cidade"], "São Luís")
+
+        resp_del = self.client.delete(f"/api/clientes/{cliente_id}/")
+        self.assertEqual(resp_del.status_code, 204)
+
+    def test_impedir_cpf_duplicado_retorna_400(self):
+        duplicado = {
+            "nome": "Outro Cliente",
+            "cpf": "12345678901",
+            "telefone": "98977776666",
+            "cidade": "São Luís",
+        }
+        resp = self.client.post("/api/clientes/", duplicado, format="json")
+        self.assertEqual(resp.status_code, 400)
+        self.assertIn("cpf", resp.data)
+
+    def test_impedir_exclusao_cliente_com_venda_retorna_409(self):
+        Venda.objects.create(
+            veiculo=self.carro,
+            cliente=self.cliente,
+            valor_final="135000.00",
+            desconto="5000.00",
+            forma_pagamento="a_vista",
+        )
+        resp = self.client.delete(f"/api/clientes/{self.cliente.id}/")
+        self.assertEqual(resp.status_code, 409)
+        self.assertIn("erro", resp.data)
+
+    def test_cliente_nao_encontrado_retorna_404(self):
+        resp = self.client.get("/api/clientes/9999/")
+        self.assertEqual(resp.status_code, 404)
