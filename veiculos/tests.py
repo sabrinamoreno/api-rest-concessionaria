@@ -381,3 +381,125 @@ class ClienteTests(TestCase):
     def test_cliente_nao_encontrado_retorna_404(self):
         resp = self.client.get("/api/clientes/9999/")
         self.assertEqual(resp.status_code, 404)
+
+class VendaTests(TestCase):
+
+    def setUp(self):
+        self.client = APIClient()
+        self.marca = Marca.objects.create(
+            nome="Hyundai",
+            pais_origem="Coreia do Sul",
+            ano_fundacao=1967,
+            ativa=True,
+        )
+        self.cliente = Cliente.objects.create(
+            nome="João Silva",
+            cpf="12345678901",
+            telefone="98999999999",
+            cidade="São Luís",
+        )
+        self.carro = Veiculo.objects.create(
+            marca=self.marca,
+            modelo="HB20",
+            ano=2025,
+            quilometragem=15000,
+            preco="75000.00",
+            combustivel="flex",
+        )
+
+    def test_crud_venda(self):
+        nova_venda = {
+            "veiculo": self.carro.id,
+            "cliente": self.cliente.id,
+            "valor_final": "71000.00",
+            "desconto": "4000.00",
+            "forma_pagamento": "consorcio",
+        }
+
+        resp_post = self.client.post("/api/vendas/", nova_venda, format="json")
+        self.assertEqual(resp_post.status_code, 201)
+        venda_id = resp_post.data["id"]
+
+        resp_lista = self.client.get("/api/vendas/")
+        self.assertEqual(resp_lista.status_code, 200)
+        self.assertEqual(len(resp_lista.data), 1)
+
+        resp_detalhe = self.client.get(f"/api/vendas/{venda_id}/")
+        self.assertEqual(resp_detalhe.status_code, 200)
+        self.assertEqual(resp_detalhe.data["cliente"], self.cliente.id)
+
+        resp_patch = self.client.patch(
+            f"/api/vendas/{venda_id}/",
+            {"forma_pagamento": "financiado"},
+            format="json",
+        )
+        self.assertEqual(resp_patch.status_code, 200)
+        self.assertEqual(resp_patch.data["forma_pagamento"], "financiado")
+
+        resp_del = self.client.delete(f"/api/vendas/{venda_id}/")
+        self.assertEqual(resp_del.status_code, 204)
+
+    def test_criar_venda_com_fk_inexistente_retorna_400(self):
+        dados_invalidos = {
+            "veiculo": 9999,
+            "cliente": 9999,
+            "valor_final": "70000.00",
+            "desconto": "5000.00",
+            "forma_pagamento": "a_vista",
+        }
+        resp = self.client.post("/api/vendas/", dados_invalidos, format="json")
+        self.assertEqual(resp.status_code, 400)
+        self.assertIn("veiculo", resp.data)
+        self.assertIn("cliente", resp.data)
+
+    def test_impedir_venda_duplicada_para_mesmo_veiculo_retorna_400(self):
+        Venda.objects.create(
+            veiculo=self.carro,
+            cliente=self.cliente,
+            valor_final="72000.00",
+            desconto="3000.00",
+            forma_pagamento="a_vista",
+        )
+        duplicada = {
+            "veiculo": self.carro.id,
+            "cliente": self.cliente.id,
+            "valor_final": "70000.00",
+            "desconto": "5000.00",
+            "forma_pagamento": "financiado",
+        }
+        resp = self.client.post("/api/vendas/", duplicada, format="json")
+        self.assertEqual(resp.status_code, 400)
+        self.assertIn("veiculo", resp.data)
+
+    def test_filtrar_vendas_por_cliente_e_veiculo(self):
+        Venda.objects.create(
+            veiculo=self.carro,
+            cliente=self.cliente,
+            valor_final="71000.00",
+            desconto="4000.00",
+            forma_pagamento="a_vista",
+        )
+
+        resp_cliente = self.client.get(f"/api/vendas/?cliente={self.cliente.id}")
+        self.assertEqual(resp_cliente.status_code, 200)
+        self.assertEqual(len(resp_cliente.data), 1)
+
+        resp_veiculo = self.client.get(f"/api/vendas/?veiculo={self.carro.id}")
+        self.assertEqual(resp_veiculo.status_code, 200)
+        self.assertEqual(len(resp_veiculo.data), 1)
+
+    def test_venda_nao_encontrada_retorna_404(self):
+        resp = self.client.get("/api/vendas/9999/")
+        self.assertEqual(resp.status_code, 404)
+
+    def test_action_vender_com_cliente_inexistente_retorna_400(self):
+        url = f"/api/veiculos/{self.carro.id}/vender/"
+        dados_invalidos = {
+            "cliente": 9999,
+            "valor_final": "70000.00",
+            "desconto": "5000.00",
+            "forma_pagamento": "financiado",
+        }
+        resp = self.client.post(url, dados_invalidos, format="json")
+        self.assertEqual(resp.status_code, 400)
+        self.assertIn("cliente", resp.data)
