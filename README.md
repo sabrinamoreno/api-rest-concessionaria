@@ -372,18 +372,18 @@ python manage.py test veiculos
 
 Os testes verificam:
 
-- Listagem de veículos.
-- Cadastro de veículos.
-- Validação de ano inválido.
-- Validação de quilometragem negativa.
-- Consulta de veículo inexistente.
-- Registro de venda e prevenção de venda duplicada.
-- Exclusão de veículos.
+- Operações de CRUD (listagem, consulta, cadastro, atualização e exclusão) para marcas, clientes, veículos e vendas.
+- Validação de ano inválido, quilometragem negativa e combustível inválido.
+- Validação de campos únicos (nome da marca e CPF do cliente) e chaves estrangeiras inexistentes.
+- Consulta de registros inexistentes (404) e métodos HTTP não permitidos (405).
+- Filtros por atributos e relacionamentos (`marca_id`, `marca`, `combustivel`, `preco_max`, `cliente` e `veiculo`) e rota de resumo do estoque.
+- Registro de venda e prevenção de venda duplicada (400 e 409).
+- Proteção contra exclusão (409) de marcas, clientes e veículos com registros vinculados.
 
 **Resultado dos testes executados durante o desenvolvimento:**
 
 ```text
-Ran 7 tests
+Ran 29 tests
 
 OK
 ```
