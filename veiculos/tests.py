@@ -1,4 +1,3 @@
-
 from django.test import TestCase
 from rest_framework.test import APIClient
 
@@ -147,6 +146,101 @@ class VeiculoTests(TestCase):
         )
 
         self.assertEqual(resposta.status_code, 409)
+
+    def test_detalhar_e_atualizar_veiculo(self):
+        resp_detalhe = self.client.get(f"/api/veiculos/{self.carro.id}/")
+        self.assertEqual(resp_detalhe.status_code, 200)
+        self.assertEqual(resp_detalhe.data["modelo"], "HB20")
+        self.assertEqual(resp_detalhe.data["marca"], self.marca.id)
+
+        resp_patch = self.client.patch(
+            f"/api/veiculos/{self.carro.id}/",
+            {"preco": "73000.00"},
+            format="json",
+        )
+        self.assertEqual(resp_patch.status_code, 200)
+        self.assertEqual(resp_patch.data["preco"], "73000.00")
+
+    def test_criar_veiculo_com_marca_inexistente_retorna_400(self):
+        carro_invalido = {
+            "marca": 9999,
+            "modelo": "Civic",
+            "ano": 2024,
+            "quilometragem": 0,
+            "preco": "150000.00",
+            "combustivel": "gasolina",
+        }
+        resp = self.client.post("/api/veiculos/", carro_invalido, format="json")
+        self.assertEqual(resp.status_code, 400)
+        self.assertIn("marca", resp.data)
+
+    def test_combustivel_invalido_retorna_400(self):
+        carro_invalido = {
+            "marca": self.marca.id,
+            "modelo": "Gol",
+            "ano": 2023,
+            "quilometragem": 10000,
+            "preco": "50000.00",
+            "combustivel": "nuclear",
+        }
+        resp = self.client.post("/api/veiculos/", carro_invalido, format="json")
+        self.assertEqual(resp.status_code, 400)
+        self.assertIn("combustivel", resp.data)
+
+    def test_filtrar_veiculos_por_relacionamento_e_atributos(self):
+        outra_marca = Marca.objects.create(
+            nome="Toyota",
+            pais_origem="Japão",
+            ano_fundacao=1937,
+            ativa=True,
+        )
+        Veiculo.objects.create(
+            marca=outra_marca,
+            modelo="Hilux",
+            ano=2024,
+            quilometragem=1000,
+            preco="250000.00",
+            combustivel="diesel",
+        )
+
+        resp_fk = self.client.get(f"/api/veiculos/?marca_id={outra_marca.id}")
+        self.assertEqual(resp_fk.status_code, 200)
+        self.assertEqual(len(resp_fk.data), 1)
+        self.assertEqual(resp_fk.data[0]["modelo"], "Hilux")
+
+        resp_combinado = self.client.get(
+            "/api/veiculos/?marca=Hyundai&combustivel=flex&preco_max=80000"
+        )
+        self.assertEqual(resp_combinado.status_code, 200)
+        self.assertEqual(len(resp_combinado.data), 1)
+        self.assertEqual(resp_combinado.data[0]["modelo"], "HB20")
+
+    def test_resumo_veiculos(self):
+        resp = self.client.get("/api/veiculos/resumo/")
+        self.assertEqual(resp.status_code, 200)
+        self.assertEqual(resp.data["total_veiculos"], 1)
+        self.assertEqual(resp.data["veiculos_vendidos"], 0)
+        self.assertEqual(resp.data["veiculos_disponiveis"], 1)
+
+    def test_metodo_nao_permitido_retorna_405(self):
+        resp_resumo = self.client.post("/api/veiculos/resumo/", {}, format="json")
+        self.assertEqual(resp_resumo.status_code, 405)
+
+        resp_vender = self.client.get(f"/api/veiculos/{self.carro.id}/vender/")
+        self.assertEqual(resp_vender.status_code, 405)
+
+    def test_impedir_exclusao_veiculo_com_venda_retorna_409(self):
+        Venda.objects.create(
+            veiculo=self.carro,
+            cliente=self.cliente,
+            valor_final="72000.00",
+            desconto="3000.00",
+            forma_pagamento="a_vista",
+        )
+        resp = self.client.delete(f"/api/veiculos/{self.carro.id}/")
+        self.assertEqual(resp.status_code, 409)
+        self.assertIn("erro", resp.data)
+
 
 class MarcaTests(TestCase):
 
