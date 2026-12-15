@@ -12,7 +12,6 @@ Projeto desenvolvido em equipe durante o curso de BackEnd Python, com o objetivo
   <img src="https://img.shields.io/badge/GitHub-121011?style=for-the-badge&logo=github&logoColor=white" alt="GitHub">
 </p>
 
-
 ## 📌 Sobre o projeto
 
 A API REST de Concessionária permite gerenciar o estoque de veículos, oferecendo funcionalidades para cadastrar, consultar, atualizar e excluir automóveis.
@@ -132,11 +131,11 @@ A API permite realizar as operações básicas de gerenciamento:
 
 É possível filtrar os veículos utilizando parâmetros na URL:
 
-| Parâmetro | Descrição | Exemplo |
-|---|---|---|
-| marca | Filtra pela marca | ?marca=Honda |
+| Parâmetro   | Descrição               | Exemplo               |
+| ----------- | ----------------------- | --------------------- |
+| marca       | Filtra pela marca       | ?marca=Honda          |
 | combustivel | Filtra pelo combustível | ?combustivel=gasolina |
-| preco_max | Define o preço máximo | ?preco_max=100000 |
+| preco_max   | Define o preço máximo   | ?preco_max=100000     |
 
 Os filtros também podem ser combinados.
 
@@ -167,38 +166,39 @@ GET /api/veiculos/resumo/
 ```
 
 Retorna:
+
 - Total de veículos cadastrados.
 - Quantidade de veículos vendidos.
 - Quantidade de veículos disponíveis.
 
 ## 🔗 Endpoints da API
 
-| Método HTTP | Endpoint | Descrição |
-|---|---|---|
-| GET | /api/veiculos/ | Lista todos os veículos |
-| POST | /api/veiculos/ | Cadastra um veículo |
-| GET | /api/veiculos/{id}/ | Consulta um veículo |
-| PUT | /api/veiculos/{id}/ | Atualiza todos os campos editáveis |
-| PATCH | /api/veiculos/{id}/ | Atualiza campos específicos |
-| DELETE | /api/veiculos/{id}/ | Exclui um veículo |
-| POST | /api/veiculos/{id}/vender/ | Registra a venda |
-| GET | /api/veiculos/resumo/ | Apresenta o resumo do estoque |
+| Método HTTP | Endpoint                   | Descrição                          |
+| ----------- | -------------------------- | ---------------------------------- |
+| GET         | /api/veiculos/             | Lista todos os veículos            |
+| POST        | /api/veiculos/             | Cadastra um veículo                |
+| GET         | /api/veiculos/{id}/        | Consulta um veículo                |
+| PUT         | /api/veiculos/{id}/        | Atualiza todos os campos editáveis |
+| PATCH       | /api/veiculos/{id}/        | Atualiza campos específicos        |
+| DELETE      | /api/veiculos/{id}/        | Exclui um veículo                  |
+| POST        | /api/veiculos/{id}/vender/ | Registra a venda                   |
+| GET         | /api/veiculos/resumo/      | Apresenta o resumo do estoque      |
 
 ## 📦 Modelo de dados
 
 O modelo Veiculo possui os seguintes campos:
 
-| Campo | Tipo | Descrição |
-|---|---|---|
-| id | AutoField | Identificador do veículo |
-| marca | CharField | Marca do veículo |
-| modelo | CharField | Modelo do veículo |
-| ano | IntegerField | Ano de fabricação |
-| quilometragem | IntegerField | Quilometragem do veículo |
-| preco | DecimalField | Preço do veículo |
-| combustivel | CharField | Tipo de combustível |
-| vendido | BooleanField | Indica se o veículo foi vendido |
-| data_cadastro | DateTimeField | Data de cadastro |
+| Campo         | Tipo          | Descrição                       |
+| ------------- | ------------- | ------------------------------- |
+| id            | AutoField     | Identificador do veículo        |
+| marca         | CharField     | Marca do veículo                |
+| modelo        | CharField     | Modelo do veículo               |
+| ano           | IntegerField  | Ano de fabricação               |
+| quilometragem | IntegerField  | Quilometragem do veículo        |
+| preco         | DecimalField  | Preço do veículo                |
+| combustivel   | CharField     | Tipo de combustível             |
+| vendido       | BooleanField  | Indica se o veículo foi vendido |
+| data_cadastro | DateTimeField | Data de cadastro                |
 
 **Tipos de combustível disponíveis:**
 
@@ -221,13 +221,13 @@ POST /api/veiculos/
 
 ```json
 {
-    "marca": "Honda",
-    "modelo": "Civic",
-    "ano": 2024,
-    "quilometragem": 15000,
-    "preco": "125000.00",
-    "combustivel": "gasolina",
-    "vendido": false
+  "marca": "Honda",
+  "modelo": "Civic",
+  "ano": 2024,
+  "quilometragem": 15000,
+  "preco": "125000.00",
+  "combustivel": "gasolina",
+  "vendido": false
 }
 ```
 
@@ -263,13 +263,13 @@ PUT /api/veiculos/1/
 
 ```json
 {
-    "marca": "Toyota",
-    "modelo": "Corolla",
-    "ano": 2023,
-    "quilometragem": 25000,
-    "preco": "115000.00",
-    "combustivel": "flex",
-    "vendido": false
+  "marca": "Toyota",
+  "modelo": "Corolla",
+  "ano": 2023,
+  "quilometragem": 25000,
+  "preco": "115000.00",
+  "combustivel": "flex",
+  "vendido": false
 }
 ```
 
@@ -285,7 +285,7 @@ PATCH /api/veiculos/1/
 
 ```json
 {
-    "preco": "110000.00"
+  "preco": "110000.00"
 }
 ```
 
@@ -309,7 +309,7 @@ POST /api/veiculos/1/vender/
 
 ```json
 {
-    "mensagem": "Veículo vendido com sucesso!"
+  "mensagem": "Veículo vendido com sucesso!"
 }
 ```
 
@@ -319,7 +319,7 @@ Caso o veículo já esteja vendido:
 
 ```json
 {
-    "erro": "Este veículo já foi vendido."
+  "erro": "Este veículo já foi vendido."
 }
 ```
 
@@ -333,9 +333,9 @@ GET /api/veiculos/resumo/
 
 ```json
 {
-    "total_veiculos": 2,
-    "veiculos_vendidos": 2,
-    "veiculos_disponiveis": 0
+  "total_veiculos": 2,
+  "veiculos_vendidos": 2,
+  "veiculos_disponiveis": 0
 }
 ```
 
@@ -350,15 +350,15 @@ A API possui validações para garantir a integridade dos dados:
 
 **Principais códigos HTTP utilizados:**
 
-| Código | Significado |
-|---|---|
-| 200 | Requisição realizada com sucesso |
-| 201 | Recurso criado |
-| 204 | Recurso excluído com sucesso |
-| 400 | Dados inválidos |
-| 404 | Recurso não encontrado |
-| 405 | Método HTTP não permitido |
-| 409 | Conflito: veículo já vendido |
+| Código | Significado                      |
+| ------ | -------------------------------- |
+| 200    | Requisição realizada com sucesso |
+| 201    | Recurso criado                   |
+| 204    | Recurso excluído com sucesso     |
+| 400    | Dados inválidos                  |
+| 404    | Recurso não encontrado           |
+| 405    | Método HTTP não permitido        |
+| 409    | Conflito: veículo já vendido     |
 
 ## 🧪 Testes
 
@@ -398,15 +398,42 @@ O arquivo postman_collection.json, disponível na raiz do projeto, contém requi
 2. Importe a coleção no Postman.
 3. Execute as requisições para testar as funcionalidades da API.
 
+## 🗄️ Documentação do Banco de Dados
+
+O banco de dados foi desenvolvido utilizando MySQL, com gerenciamento das tabelas e visualização dos relacionamentos por meio do DBeaver.
+
+### Diagrama Entidade-Relacionamento (DER)
+
+O diagrama apresenta as entidades do sistema e seus respectivos relacionamentos.
+
+![Diagrama ER](docs/diagrama_er.png)
+
+### Estrutura das Tabelas
+
+**Tabela: Marca**
+
+![Tabela Marca](docs/veiculos_marca.png)
+
+**Tabela: Cliente**
+
+![Tabela Cliente](docs/veiculos_cliente.png)
+
+**Tabela: Veículo**
+
+![Tabela Veículo](docs/veiculos_veiculos.png)
+
+**Tabela: Venda**
+
+![Tabela Venda](docs/veiculos_venda.png)
+
 ## 👥 Desenvolvedores
 
-| Integrante                         | GitHub                                             | Responsabilidade                                            |
-| ---------------------------------- | -------------------------------------------------- | ----------------------------------------------------------- |
-| Sabrina Moreno Rodrigues           | [@usuario](https://github.com/sabrinamoreno) | Estrutura inicial Django, Configuração do ambiente Docker e MySQL, Modelagem de dados Serializers, Validações, Migrations  |
-| Emerson José Martins do Nascimento | [@usuario](https://github.com/emerson-nasc)        | Testes                                  |
-| Ângelo Joaquim Queiroz de Castro   | [@usuario](https://github.com/angeloJQC)           | Organização e Testes                                |
-| Gilderlan Brito Lima               | [@usuario](https://github.com/gilderlanbl-blip)    | Documentação do Projeto                                |
-
+| Integrante                         | GitHub                                          | Responsabilidade                                                                                                          |
+| ---------------------------------- | ----------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
+| Sabrina Moreno Rodrigues           | [@usuario](https://github.com/sabrinamoreno)    | Estrutura inicial Django, Configuração do ambiente Docker e MySQL, Modelagem de dados Serializers, Validações, Migrations |
+| Emerson José Martins do Nascimento | [@usuario](https://github.com/emerson-nasc)     | Testes da API                                                                                                             |
+| Ângelo Joaquim Queiroz de Castro   | [@usuario](https://github.com/angeloJQC)        | Organização e Testes                                                                                                      |
+| Gilderlan Brito Lima               | [@usuario](https://github.com/gilderlanbl-blip) | Documentação do Projeto                                                                                                   |
 
 ## 📌 Status do projeto
 
